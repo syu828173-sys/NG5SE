@@ -1,0 +1,802 @@
+/*
+ * lineone.css — g5se Admin Lineone 디자인 오버레이
+ *
+ * 전략:
+ *   admin.css 가 --admin-primary-* CSS 변수로 모든 컴포넌트 색상을 관리한다.
+ *   이 파일은 :root 에서 그 변수를 Lineone primary 팔레트로 재정의한다.
+ *   → admin.css 의 .bg-admin-primary-600, .text-admin-primary-700,
+ *     .legacy-admin-content 내부 모든 버튼/입력/테이블/페이지네이션이
+ *     코드 한 줄 건드리지 않고 자동으로 Lineone 색상으로 바뀜.
+ *
+ * 추가로:
+ *   - 사이드바/헤더 시각 개선 (그라디언트 로고, 호버 색상)
+ *   - body/메인 배경, 다크모드 navy 계열 적용
+ *   - 폰트 개선
+ */
+
+/* ═══════════════════════════════════════════════════════════
+   1. --admin-primary-* 팔레트를 Lineone indigo 팔레트로 교체
+      admin.css 의 모든 컴포넌트가 이 변수를 참조하므로
+      여기서만 바꾸면 전체 UI 색상이 한 번에 바뀜
+   ═══════════════════════════════════════════════════════════ */
+:root {
+    /* Lineone primary (indigo) */
+    --admin-primary-50:  #eef2ff;
+    --admin-primary-100: #e0e7ff;
+    --admin-primary-200: #c7d2fe;
+    --admin-primary-300: #a5b4fc;
+    --admin-primary-400: #818cf8;
+    --admin-primary-500: #6366f1;
+    --admin-primary-600: #4f46e5;   /* 핵심 — 버튼 배경, 활성 nav */
+    --admin-primary-700: #4338ca;
+    --admin-primary-800: #3730a3;
+    --admin-primary-900: #312e81;
+    --admin-primary-950: #1e1b4b;
+
+    /* 사이드바 그라디언트용 accent */
+    --ln-accent:         #5f5af6;
+
+    /* Lineone navy (다크모드 사이드바/배경) */
+    --ln-navy-50:  #e7e9ef;
+    --ln-navy-100: #c2c9d6;
+    --ln-navy-200: #a3adc2;
+    --ln-navy-300: #697a9b;
+    --ln-navy-400: #5c6b8a;
+    --ln-navy-500: #384766;
+    --ln-navy-600: #313e59;
+    --ln-navy-700: #26334d;
+    --ln-navy-750: #222e45;
+    --ln-navy-800: #202b40;
+    --ln-navy-900: #192132;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   2. 폰트 — 한글 최적화
+   ═══════════════════════════════════════════════════════════ */
+html, body,
+input, select, textarea, button {
+    font-family:
+        -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Malgun Gothic",
+        "Noto Sans KR", system-ui, sans-serif !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3. body / 전체 배경
+   ═══════════════════════════════════════════════════════════ */
+body {
+    background-color: #f1f5f9 !important;
+}
+[data-theme="dark"] body {
+    background-color: var(--ln-navy-900) !important;
+    color: var(--ln-navy-100) !important;
+}
+
+/* 메인 콘텐츠 열 배경 */
+.flex-1.lg\:ml-60 {
+    background-color: #f1f5f9;
+}
+[data-theme="dark"] .flex-1.lg\:ml-60 {
+    background-color: var(--ln-navy-900) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4. 사이드바 — 색상/시각만 교체 (display/position/width 건드리지 않음)
+   ═══════════════════════════════════════════════════════════ */
+#adm-sidebar {
+    background-color: #ffffff !important;
+    border-right-color: #e2e8f0 !important;
+    box-shadow: 2px 0 8px rgba(79,70,229,.06) !important;
+}
+[data-theme="dark"] #adm-sidebar {
+    background-color: var(--ln-navy-750) !important;
+    border-right-color: var(--ln-navy-700) !important;
+}
+
+/* 로고 영역 — Lineone 그라디언트 */
+#adm-sidebar > div:first-child {
+    background: linear-gradient(135deg, #4f46e5 0%, #5f5af6 100%) !important;
+    border-bottom-color: transparent !important;
+}
+#adm-sidebar > div:first-child a,
+#adm-sidebar > div:first-child a span {
+    color: #ffffff !important;
+}
+#adm-sidebar > div:first-child a > span.inline-flex {
+    background: rgba(255,255,255,.2) !important;
+    color: #ffffff !important;
+}
+
+/* nav-summary (그룹 토글 버튼) — cursor/pointer-events 절대 건드리지 않음 */
+#adm-sidebar nav .nav-summary {
+    color: #475569 !important;
+}
+[data-theme="dark"] #adm-sidebar nav .nav-summary {
+    color: var(--ln-navy-200) !important;
+}
+#adm-sidebar nav .nav-summary:hover {
+    background-color: rgba(79,70,229,.06) !important;
+    color: #4f46e5 !important;
+}
+[data-theme="dark"] #adm-sidebar nav .nav-summary:hover {
+    background-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-50) !important;
+}
+/* chevron 색상 */
+#adm-sidebar nav .nav-summary::before {
+    border-color: currentColor !important;
+}
+
+/* nav 하위 링크 */
+#adm-sidebar nav ul li a {
+    color: #475569 !important;
+}
+[data-theme="dark"] #adm-sidebar nav ul li a {
+    color: var(--ln-navy-200) !important;
+}
+#adm-sidebar nav ul li a:hover {
+    background-color: rgba(79,70,229,.06) !important;
+    color: #4f46e5 !important;
+}
+[data-theme="dark"] #adm-sidebar nav ul li a:hover {
+    background-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-50) !important;
+}
+
+/* 사이드바 하단 */
+#adm-sidebar > div:last-child {
+    border-top-color: #e2e8f0 !important;
+}
+[data-theme="dark"] #adm-sidebar > div:last-child {
+    border-top-color: var(--ln-navy-700) !important;
+}
+#adm-sidebar > div:last-child a {
+    color: #64748b !important;
+}
+#adm-sidebar > div:last-child a:hover {
+    background-color: rgba(79,70,229,.06) !important;
+    color: #4f46e5 !important;
+}
+[data-theme="dark"] #adm-sidebar > div:last-child a {
+    color: var(--ln-navy-300) !important;
+}
+[data-theme="dark"] #adm-sidebar > div:last-child a:hover {
+    background-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-50) !important;
+}
+
+/* 사이드바 스크롤바 */
+#adm-sidebar nav::-webkit-scrollbar { width: 4px; }
+#adm-sidebar nav::-webkit-scrollbar-track { background: transparent; }
+#adm-sidebar nav::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+[data-theme="dark"] #adm-sidebar nav::-webkit-scrollbar-thumb {
+    background: var(--ln-navy-500);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5. 상단 헤더
+   ═══════════════════════════════════════════════════════════ */
+header.sticky.top-0 {
+    background-color: rgba(255,255,255,.92) !important;
+    border-bottom-color: #e2e8f0 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05) !important;
+}
+[data-theme="dark"] header.sticky.top-0 {
+    background-color: rgba(34,46,69,.92) !important;
+    border-bottom-color: var(--ln-navy-700) !important;
+}
+
+/* 헤더 버튼들 */
+#adm-mobile-toggle,
+#adm-theme-toggle {
+    border-color: #e2e8f0 !important;
+    color: #475569 !important;
+}
+#adm-mobile-toggle:hover,
+#adm-theme-toggle:hover {
+    background-color: rgba(79,70,229,.06) !important;
+    color: #4f46e5 !important;
+    border-color: rgba(79,70,229,.2) !important;
+}
+[data-theme="dark"] #adm-mobile-toggle,
+[data-theme="dark"] #adm-theme-toggle {
+    border-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-200) !important;
+}
+[data-theme="dark"] #adm-mobile-toggle:hover,
+[data-theme="dark"] #adm-theme-toggle:hover {
+    background-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-50) !important;
+}
+
+/* 헤더 로그아웃 버튼 */
+header a[href*="logout"] {
+    border-color: #e2e8f0 !important;
+    color: #475569 !important;
+    transition: all .12s !important;
+}
+header a[href*="logout"]:hover {
+    background-color: rgba(255,87,36,.06) !important;
+    color: #ff5724 !important;
+    border-color: rgba(255,87,36,.3) !important;
+    text-decoration: none !important;
+}
+[data-theme="dark"] header a[href*="logout"] {
+    border-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-200) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6. 메인 content 영역 패딩 / 카드
+   ═══════════════════════════════════════════════════════════ */
+/* 카드 배경 */
+.rounded-xl.border.bg-white,
+.rounded-xl.bg-white {
+    background-color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04) !important;
+}
+[data-theme="dark"] .rounded-xl.border.bg-white,
+[data-theme="dark"] .rounded-xl.bg-white,
+[data-theme="dark"] .dark\:bg-slate-900 {
+    background-color: var(--ln-navy-750) !important;
+    border-color: var(--ln-navy-700) !important;
+}
+
+/* board_list 등 모던 테이블 헤더 */
+main table thead th {
+    background-color: #f8fafc !important;
+    color: #64748b !important;
+    font-size: .6875rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .05em !important;
+    border-bottom: 1px solid #e9eef5 !important;
+}
+[data-theme="dark"] main table thead th {
+    background-color: var(--ln-navy-800) !important;
+    color: var(--ln-navy-300) !important;
+    border-bottom-color: var(--ln-navy-700) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7. datepicker — admin.css 기본 위에 Lineone primary 적용
+   ═══════════════════════════════════════════════════════════ */
+.ui-datepicker .ui-datepicker-header {
+    background: linear-gradient(135deg, #4f46e5 0%, #5f5af6 100%) !important;
+    color: #fff !important;
+    border: none !important;
+}
+.ui-datepicker .ui-datepicker-title,
+.ui-datepicker .ui-datepicker-prev,
+.ui-datepicker .ui-datepicker-next { color: #fff !important; }
+
+/* ═══════════════════════════════════════════════════════════
+   8. 체크박스 / 라디오 accent
+   ═══════════════════════════════════════════════════════════ */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #4f46e5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   9. 페이드인 애니메이션
+   ═══════════════════════════════════════════════════════════ */
+@keyframes ln-fade-in {
+    from { opacity: 0; transform: translateY(3px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+main { animation: ln-fade-in .18s ease-out; }
+
+/* ═══════════════════════════════════════════════════════════
+   10. 세션 타임아웃 배너 (admin.js 에서 동적 삽입)
+   ═══════════════════════════════════════════════════════════ */
+#adm-timeout-banner {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 9999;
+    background: #ff9800;
+    color: #fff;
+    padding: .875rem 1.125rem;
+    border-radius: .5rem;
+    font-size: .875rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    max-width: 340px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   11. 다크모드 — admin.css 의 [data-theme="dark"] 선택자 보완
+       (admin.css 는 [data-theme="dark"] 를 쓰고 _layout.php 는
+        data-theme 와 .dark 클래스를 동시에 설정하므로 .dark 도 지원)
+   ═══════════════════════════════════════════════════════════ */
+html.dark body {
+    background-color: var(--ln-navy-900) !important;
+}
+html.dark #adm-sidebar {
+    background-color: var(--ln-navy-750) !important;
+    border-right-color: var(--ln-navy-700) !important;
+}
+html.dark #adm-sidebar > div:last-child {
+    border-top-color: var(--ln-navy-700) !important;
+}
+html.dark header.sticky.top-0 {
+    background-color: rgba(34,46,69,.92) !important;
+    border-bottom-color: var(--ln-navy-700) !important;
+}
+html.dark #adm-mobile-toggle,
+html.dark #adm-theme-toggle {
+    border-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-200) !important;
+}
+html.dark .flex-1.lg\:ml-60 {
+    background-color: var(--ln-navy-900) !important;
+}
+html.dark .rounded-xl.border.bg-white,
+html.dark .rounded-xl.bg-white {
+    background-color: var(--ln-navy-750) !important;
+    border-color: var(--ln-navy-700) !important;
+}
+html.dark main table thead th {
+    background-color: var(--ln-navy-800) !important;
+    color: var(--ln-navy-300) !important;
+    border-bottom-color: var(--ln-navy-700) !important;
+}
+html.dark #adm-sidebar nav .nav-summary { color: var(--ln-navy-200) !important; }
+html.dark #adm-sidebar nav .nav-summary:hover {
+    background-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-50) !important;
+}
+html.dark #adm-sidebar nav ul li a { color: var(--ln-navy-200) !important; }
+html.dark #adm-sidebar nav ul li a:hover {
+    background-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-50) !important;
+}
+html.dark header a[href*="logout"] {
+    border-color: var(--ln-navy-600) !important;
+    color: var(--ln-navy-200) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   12. 유틸리티 클래스 정의
+       (이전 작업에서 파일에 주입했다가 원본 복원됨 → CSS만으로 처리)
+       UnoCSS runtime 이 admin-primary-* 를 처리 못할 때를 대비한 보완
+   ═══════════════════════════════════════════════════════════ */
+
+/* admin-primary 계열 → Lineone primary (#4f46e5) 는 :root 재정의로 이미 처리됨 */
+
+/* 추가 유틸리티 — 모던 파일들이 쓰는 호버/텍스트 색상 */
+.hover\:text-admin-primary-700:hover { color: var(--admin-primary-700) !important; }
+.dark .dark\:hover\:text-admin-primary-300:hover { color: var(--admin-primary-300) !important; }
+[data-theme="dark"] .dark\:hover\:text-admin-primary-300:hover { color: var(--admin-primary-300) !important; }
+html.dark .dark\:hover\:text-admin-primary-300:hover { color: var(--admin-primary-300) !important; }
+
+/* focus 상태 */
+.focus\:border-admin-primary-500:focus { border-color: var(--admin-primary-500) !important; }
+.focus\:ring-admin-primary-500\/30:focus {
+    box-shadow: 0 0 0 3px rgba(79,70,229,.2) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   13. index.php (대시보드) 전용 스타일
+   ═══════════════════════════════════════════════════════════ */
+/* stat 카드 hover */
+.ln-stat-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: .75rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    transition: transform .15s, box-shadow .15s;
+    text-decoration: none;
+    display: block;
+}
+.ln-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(79,70,229,.1);
+}
+[data-theme="dark"] .ln-stat-card,
+html.dark .ln-stat-card {
+    background: var(--ln-navy-750) !important;
+    border-color: var(--ln-navy-700) !important;
+}
+
+/* 대시보드 섹션 카드 */
+.ln-dash-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: .75rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    overflow: hidden;
+}
+[data-theme="dark"] .ln-dash-card,
+html.dark .ln-dash-card {
+    background: var(--ln-navy-750) !important;
+    border-color: var(--ln-navy-700) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   14. 페이드인 보정
+   ═══════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    main { animation: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   15. tbl_frm01 — 설정/수정 폼 테이블
+   ═══════════════════════════════════════════════════════════ */
+.legacy-admin-content .tbl_frm01 table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: .5rem;
+    overflow: hidden;
+    font-size: .875rem;
+}
+[data-theme="dark"] .legacy-admin-content .tbl_frm01 table,
+html.dark .legacy-admin-content .tbl_frm01 table {
+    border-color: var(--ln-navy-600);
+}
+.legacy-admin-content .tbl_frm01 th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: .8125rem;
+    padding: .625rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e9eef5;
+    border-right: 1px solid #e9eef5;
+    vertical-align: middle;
+    width: 11rem;
+}
+[data-theme="dark"] .legacy-admin-content .tbl_frm01 th,
+html.dark .legacy-admin-content .tbl_frm01 th {
+    background: var(--ln-navy-800) !important;
+    color: var(--ln-navy-200) !important;
+    border-color: var(--ln-navy-600) !important;
+}
+.legacy-admin-content .tbl_frm01 td {
+    padding: .625rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    vertical-align: middle;
+}
+[data-theme="dark"] .legacy-admin-content .tbl_frm01 td,
+html.dark .legacy-admin-content .tbl_frm01 td {
+    border-bottom-color: var(--ln-navy-700) !important;
+    color: var(--ln-navy-200) !important;
+}
+.legacy-admin-content .tbl_frm01 tr:last-child th,
+.legacy-admin-content .tbl_frm01 tr:last-child td { border-bottom: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   16. tbl_list — 목록 테이블
+   ═══════════════════════════════════════════════════════════ */
+.legacy-admin-content table.tbl_list {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: .5rem;
+    overflow: hidden;
+    font-size: .875rem;
+}
+[data-theme="dark"] .legacy-admin-content table.tbl_list,
+html.dark .legacy-admin-content table.tbl_list {
+    border-color: var(--ln-navy-600);
+}
+.legacy-admin-content table.tbl_list th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 700;
+    font-size: .6875rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    padding: .625rem .875rem;
+    border-bottom: 1px solid #e9eef5;
+    white-space: nowrap;
+}
+[data-theme="dark"] .legacy-admin-content table.tbl_list th,
+html.dark .legacy-admin-content table.tbl_list th {
+    background: var(--ln-navy-800) !important;
+    color: var(--ln-navy-300) !important;
+    border-bottom-color: var(--ln-navy-600) !important;
+}
+.legacy-admin-content table.tbl_list td {
+    padding: .625rem .875rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+}
+[data-theme="dark"] .legacy-admin-content table.tbl_list td,
+html.dark .legacy-admin-content table.tbl_list td {
+    border-bottom-color: var(--ln-navy-700) !important;
+    color: var(--ln-navy-200) !important;
+}
+.legacy-admin-content table.tbl_list tbody tr:hover td {
+    background: rgba(79,70,229,.03);
+}
+[data-theme="dark"] .legacy-admin-content table.tbl_list tbody tr:hover td,
+html.dark .legacy-admin-content table.tbl_list tbody tr:hover td {
+    background: rgba(49,62,89,.5) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   17. pg_wrap — 페이지네이션
+   ═══════════════════════════════════════════════════════════ */
+.legacy-admin-content .pg_wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin: 1.25rem 0;
+    align-items: center;
+    justify-content: center;
+}
+.legacy-admin-content .pg_wrap a,
+.legacy-admin-content .pg_wrap strong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.875rem;
+    height: 1.875rem;
+    padding: 0 .5rem;
+    border-radius: .375rem;
+    font-size: .8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color .12s;
+    background: #f1f5f9;
+    color: #475569;
+}
+.legacy-admin-content .pg_wrap a:hover {
+    background: rgba(79,70,229,.1);
+    color: var(--admin-primary-700);
+}
+.legacy-admin-content .pg_wrap strong {
+    background: var(--admin-primary-600);
+    color: #fff;
+    font-weight: 700;
+}
+[data-theme="dark"] .legacy-admin-content .pg_wrap a,
+html.dark .legacy-admin-content .pg_wrap a {
+    background: var(--ln-navy-600) !important;
+    color: var(--ln-navy-200) !important;
+}
+[data-theme="dark"] .legacy-admin-content .pg_wrap strong,
+html.dark .legacy-admin-content .pg_wrap strong {
+    background: var(--admin-primary-600) !important;
+    color: #fff !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   18. ul.anchor — config_form 탭
+   ═══════════════════════════════════════════════════════════ */
+.legacy-admin-content ul.anchor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding: .5rem 0;
+    margin: 0 0 1rem;
+    list-style: none;
+    border-bottom: 1px solid #e2e8f0;
+}
+[data-theme="dark"] .legacy-admin-content ul.anchor,
+html.dark .legacy-admin-content ul.anchor {
+    border-bottom-color: var(--ln-navy-600) !important;
+}
+.legacy-admin-content ul.anchor li a {
+    display: inline-flex;
+    align-items: center;
+    padding: .3125rem .75rem;
+    border-radius: 9999px;
+    font-size: .8125rem;
+    font-weight: 500;
+    color: #64748b;
+    text-decoration: none;
+    transition: all .12s;
+}
+.legacy-admin-content ul.anchor li a:hover {
+    background: rgba(79,70,229,.08);
+    color: var(--admin-primary-700);
+}
+[data-theme="dark"] .legacy-admin-content ul.anchor li a,
+html.dark .legacy-admin-content ul.anchor li a {
+    color: var(--ln-navy-300) !important;
+}
+[data-theme="dark"] .legacy-admin-content ul.anchor li a:hover,
+html.dark .legacy-admin-content ul.anchor li a:hover {
+    background: var(--ln-navy-600) !important;
+    color: var(--ln-navy-50) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   19. 버튼 — btn_submit / btn_frmline / frm_input
+   ═══════════════════════════════════════════════════════════ */
+.legacy-admin-content .frm_input,
+.legacy-admin-content input[type="text"],
+.legacy-admin-content input[type="number"],
+.legacy-admin-content input[type="email"],
+.legacy-admin-content input[type="password"],
+.legacy-admin-content input[type="search"],
+.legacy-admin-content input[type="url"],
+.legacy-admin-content input[type="date"],
+.legacy-admin-content input[type="datetime-local"],
+.legacy-admin-content input[type="time"],
+.legacy-admin-content select,
+.legacy-admin-content textarea {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: .5rem;
+    color: #1e293b;
+    font-size: .875rem;
+    padding: .4375rem .75rem;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+.legacy-admin-content .frm_input:focus,
+.legacy-admin-content input[type="text"]:focus,
+.legacy-admin-content input[type="number"]:focus,
+.legacy-admin-content input[type="email"]:focus,
+.legacy-admin-content input[type="password"]:focus,
+.legacy-admin-content input[type="search"]:focus,
+.legacy-admin-content input[type="url"]:focus,
+.legacy-admin-content input[type="date"]:focus,
+.legacy-admin-content input[type="datetime-local"]:focus,
+.legacy-admin-content input[type="time"]:focus,
+.legacy-admin-content select:focus,
+.legacy-admin-content textarea:focus {
+    border-color: var(--admin-primary-500);
+    box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+[data-theme="dark"] .legacy-admin-content .frm_input,
+[data-theme="dark"] .legacy-admin-content input[type="text"],
+[data-theme="dark"] .legacy-admin-content input[type="number"],
+[data-theme="dark"] .legacy-admin-content input[type="email"],
+[data-theme="dark"] .legacy-admin-content input[type="password"],
+[data-theme="dark"] .legacy-admin-content input[type="search"],
+[data-theme="dark"] .legacy-admin-content input[type="url"],
+[data-theme="dark"] .legacy-admin-content input[type="date"],
+[data-theme="dark"] .legacy-admin-content input[type="datetime-local"],
+[data-theme="dark"] .legacy-admin-content input[type="time"],
+[data-theme="dark"] .legacy-admin-content select,
+[data-theme="dark"] .legacy-admin-content textarea,
+html.dark .legacy-admin-content .frm_input,
+html.dark .legacy-admin-content input[type="text"],
+html.dark .legacy-admin-content input[type="number"],
+html.dark .legacy-admin-content input[type="email"],
+html.dark .legacy-admin-content input[type="password"],
+html.dark .legacy-admin-content input[type="search"],
+html.dark .legacy-admin-content input[type="url"],
+html.dark .legacy-admin-content input[type="date"],
+html.dark .legacy-admin-content input[type="datetime-local"],
+html.dark .legacy-admin-content input[type="time"],
+html.dark .legacy-admin-content select,
+html.dark .legacy-admin-content textarea {
+    background: var(--ln-navy-800) !important;
+    border-color: var(--ln-navy-500) !important;
+    color: var(--ln-navy-100) !important;
+}
+
+.legacy-admin-content .btn_submit,
+.legacy-admin-content input[type="submit"],
+.legacy-admin-content button[type="submit"] {
+    background: var(--admin-primary-600);
+    color: #fff;
+    border: none;
+    border-radius: .5rem;
+    padding: .5rem 1.5rem;
+    font-size: .9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(79,70,229,.25);
+    letter-spacing: .02em;
+}
+.legacy-admin-content .btn_submit:hover,
+.legacy-admin-content input[type="submit"]:hover,
+.legacy-admin-content button[type="submit"]:hover {
+    opacity: .88;
+    box-shadow: 0 4px 14px rgba(79,70,229,.38);
+}
+
+.legacy-admin-content .btn_frmline,
+.legacy-admin-content input[type="button"] {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-radius: .5rem;
+    padding: .4375rem 1rem;
+    font-size: .875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .12s;
+}
+.legacy-admin-content .btn_frmline:hover,
+.legacy-admin-content input[type="button"]:hover {
+    background: #e2e8f0;
+}
+[data-theme="dark"] .legacy-admin-content .btn_frmline,
+[data-theme="dark"] .legacy-admin-content input[type="button"],
+html.dark .legacy-admin-content .btn_frmline,
+html.dark .legacy-admin-content input[type="button"] {
+    background: var(--ln-navy-600) !important;
+    border-color: var(--ln-navy-500) !important;
+    color: var(--ln-navy-100) !important;
+}
+
+.legacy-admin-content .btn_frmline_del {
+    background: rgba(255,87,36,.08);
+    color: #ff5724;
+    border-color: rgba(255,87,36,.25);
+}
+.legacy-admin-content .btn_frmline_del:hover {
+    background: #ff5724;
+    color: #fff;
+    border-color: #ff5724;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   20. popup-overlay / popup-content (admin.js PopupManager)
+   ═══════════════════════════════════════════════════════════ */
+.popup-overlay {
+    background: rgba(15,23,42,.55) !important;
+    backdrop-filter: blur(4px);
+}
+.popup-content {
+    background: #fff !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,.18) !important;
+}
+[data-theme="dark"] .popup-content,
+html.dark .popup-content {
+    background: var(--ln-navy-800) !important;
+    border: 1px solid var(--ln-navy-600) !important;
+}
+.popup-header {
+    border-bottom-color: #e9eef5 !important;
+}
+[data-theme="dark"] .popup-header,
+html.dark .popup-header {
+    border-bottom-color: var(--ln-navy-700) !important;
+}
+.popup-title {
+    color: #1e293b;
+    font-weight: 700;
+}
+[data-theme="dark"] .popup-title,
+html.dark .popup-title {
+    color: var(--ln-navy-50) !important;
+}
+.popup-close-btn {
+    color: #94a3b8;
+    border-radius: .375rem;
+    transition: background .12s;
+}
+.popup-close-btn:hover { background: #f1f5f9; }
+[data-theme="dark"] .popup-close-btn:hover,
+html.dark .popup-close-btn:hover { background: var(--ln-navy-700) !important; }
+.popup-footer { border-top-color: #e9eef5 !important; }
+[data-theme="dark"] .popup-footer,
+html.dark .popup-footer { border-top-color: var(--ln-navy-700) !important; }
+
+/* ═══════════════════════════════════════════════════════════
+   21. 알림 메시지 (msg, msg_info 등)
+   ═══════════════════════════════════════════════════════════ */
+.msg, .msg_info {
+    padding: .75rem 1rem;
+    border-radius: .375rem;
+    font-size: .875rem;
+    border-left: 4px solid #0ea5e9;
+    background: rgba(14,165,233,.07);
+    color: #334155;
+    margin-bottom: 1rem;
+}
+.msg_danger  { border-left-color: #ff5724 !important; background: rgba(255,87,36,.07) !important; }
+.msg_success { border-left-color: #10b981 !important; background: rgba(16,185,129,.07) !important; }
+.msg_warning { border-left-color: #ff9800 !important; background: rgba(255,152,0,.07) !important; }
